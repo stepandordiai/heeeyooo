@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import Container from "@/components/Container/Container";
 import ProjectPageClient from "./ProjectPageClient";
@@ -10,8 +10,7 @@ import work from "@/data/work.json";
 import ProjectCard from "@/components/ProjectCard/ProjectCard";
 import styles from "./ProjectPage.module.scss";
 
-// must match actual folder name [locale]
-export async function generateStaticParams(): Promise<{ id: string }[]> {
+export async function generateStaticParams() {
 	return routing.locales.flatMap((locale) =>
 		work.map((p) => ({
 			locale,
@@ -19,6 +18,8 @@ export async function generateStaticParams(): Promise<{ id: string }[]> {
 		})),
 	);
 }
+
+export const dynamicParams = false;
 
 export async function generateMetadata({
 	params,
@@ -36,17 +37,18 @@ export async function generateMetadata({
 }
 
 interface ProjectPageProps {
-	params: Promise<{ id: string }>;
+	params: Promise<{ id: string; locale: string }>;
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
 	const t = await getTranslations();
 
-	const { id } = await params;
+	const { id, locale } = await params;
+	setRequestLocale(locale);
 
 	const project = work.find((p) => p.id === id);
 
-	if (!project) return notFound();
+	if (!project) notFound();
 
 	// TODO: better to use here findIndex instead of indexOf
 	const currentProjectIndex = work.findIndex(

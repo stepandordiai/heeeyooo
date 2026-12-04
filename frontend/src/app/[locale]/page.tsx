@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import Container from "@/components/Container/Container";
 import Services from "@/components/home/Services/Services";
@@ -34,7 +34,14 @@ export async function generateMetadata({
 	};
 }
 
-export default function Home() {
+export default async function Home({
+	params,
+}: {
+	params: Promise<{ locale: string }>;
+}) {
+	const { locale } = await params;
+	setRequestLocale(locale);
+
 	const jsonLd = {
 		"@context": "https://schema.org",
 		"@graph": [
@@ -67,7 +74,9 @@ export default function Home() {
 		<>
 			<script
 				type="application/ld+json"
-				dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+				dangerouslySetInnerHTML={{
+					__html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+				}}
 			/>
 			<main className={styles.home}>
 				<Container>
