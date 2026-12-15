@@ -5,18 +5,18 @@ import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import { useState, useEffect } from "react";
 import { useLocale } from "next-intl";
-import { useRouter, usePathname } from "@/i18n/navigation";
+import { usePathname, Link } from "@/i18n/navigation";
 import classNames from "classnames";
 import UnitedStatesFlag from "@/components/icons/UnitedStatesFlag";
 import CzechiaFlag from "@/components/icons/CzechiaFlag";
 import UkraineFlag from "@/components/icons/UkraineFlag";
 import styles from "./Lng.module.scss";
 
-const lngData = [
+const locales = [
 	{ code: "en", name: "English", flag: <UnitedStatesFlag size={20} /> },
 	{ code: "uk", name: "Українська", flag: <UkraineFlag size={20} /> },
 	{ code: "cs", name: "Čeština", flag: <CzechiaFlag size={20} /> },
-];
+] as const;
 
 type LngProps = {
 	lngModalVisible: boolean;
@@ -27,7 +27,6 @@ type LngProps = {
 const Lng = ({ lngModalVisible, setLngModalVisible }: LngProps) => {
 	const t = useTranslations();
 	const locale = useLocale();
-	const router = useRouter();
 	const pathname = usePathname();
 
 	const [mounted, setMounted] = useState(false);
@@ -40,14 +39,11 @@ const Lng = ({ lngModalVisible, setLngModalVisible }: LngProps) => {
 		if (!lngModalVisible) return;
 
 		document.documentElement.style.overflow = "hidden";
+
 		return () => {
 			document.documentElement.style.overflow = "";
 		};
 	}, [lngModalVisible]);
-
-	const handleLanguageChange = (newLocale: string) => {
-		router.replace(pathname, { locale: newLocale });
-	};
 
 	if (!mounted || !lngModalVisible) return null;
 
@@ -60,20 +56,26 @@ const Lng = ({ lngModalVisible, setLngModalVisible }: LngProps) => {
 			<div className={styles.container}>
 				<p className={styles["modal__title"]}>{t("lng.title")}</p>
 				<div className={styles.inner}>
-					{lngData.map((lng) => (
-						<button
-							key={lng.code}
-							onClick={() => handleLanguageChange(lng.code)}
+					{locales.map((l) => (
+						<Link
+							key={l.code}
+							href={pathname}
+							locale={l.code}
+							hrefLang={l.code}
+							replace
+							aria-current={locale === l.code ? "true" : undefined}
+							onClick={() => setLngModalVisible(false)}
 							className={classNames(styles["lng-btn"], {
-								[styles["lng-btn--active"]]: locale === lng.code,
+								[styles["lng-btn--active"]]: locale === l.code,
 							})}
 						>
-							{lng.flag}
-							<span>{lng.name}</span>
-						</button>
+							{l.flag}
+							<span>{l.name}</span>
+						</Link>
 					))}
 				</div>
 				<button
+					type="button"
 					className="primary-btn"
 					onClick={() => setLngModalVisible(false)}
 				>

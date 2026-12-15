@@ -8,6 +8,8 @@ import WordLine from "@/components/WordLine/WordLine";
 import ContactUs from "@/components/ContactUs/ContactUs";
 import styles from "./AboutUs.module.scss";
 
+const page = "about-us";
+
 export async function generateMetadata({
 	params,
 }: {
@@ -15,7 +17,6 @@ export async function generateMetadata({
 }): Promise<Metadata> {
 	const { locale } = await params;
 	const t = await getTranslations({ locale, namespace: "aboutUs.meta" });
-	const page = "about-us";
 	const languages = Object.fromEntries(
 		routing.locales.map((l) => [l, `/${l}/${page}`]),
 	);

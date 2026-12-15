@@ -8,6 +8,8 @@ import EnvelopeIcon from "@/components/icons/EnvelopeIcon";
 import InstagramIcon from "@/components/icons/InstagramIcon";
 import styles from "./Contact.module.scss";
 
+const page = "contact";
+
 export async function generateMetadata({
 	params,
 }: {
@@ -15,7 +17,6 @@ export async function generateMetadata({
 }): Promise<Metadata> {
 	const { locale } = await params;
 	const t = await getTranslations({ locale, namespace: "contact.meta" });
-	const page = "contact";
 	const languages = Object.fromEntries(
 		routing.locales.map((l) => [l, `/${l}/${page}`]),
 	);

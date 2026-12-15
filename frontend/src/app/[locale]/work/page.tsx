@@ -8,6 +8,8 @@ import ContactUs from "@/components/ContactUs/ContactUs";
 import work from "@/data/work.json";
 import styles from "./Work.module.scss";
 
+const page = "work";
+
 export async function generateMetadata({
 	params,
 }: {
@@ -15,7 +17,6 @@ export async function generateMetadata({
 }): Promise<Metadata> {
 	const { locale } = await params;
 	const t = await getTranslations({ locale, namespace: "work.meta" });
-	const page = "work";
 	const languages = Object.fromEntries(
 		routing.locales.map((l) => [l, `/${l}/${page}`]),
 	);

@@ -21,12 +21,9 @@ export const metadata: Metadata = {
 	metadataBase: new URL(BASE_URL),
 };
 
-// TODO: learn this
 export function generateStaticParams() {
 	return routing.locales.map((locale) => ({ locale }));
 }
-
-export const dynamicParams = false;
 
 type LocaleLayoutProps = {
 	children: React.ReactNode;
