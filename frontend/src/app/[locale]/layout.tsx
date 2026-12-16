@@ -9,6 +9,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { BASE_URL } from "@/lib/constants";
 import { setRequestLocale } from "next-intl/server";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "@/scss/globals.scss";
 
 const chakraPetch = Chakra_Petch({
@@ -51,6 +52,7 @@ export default async function LocaleLayout({
 					<Footer />
 				</NextIntlClientProvider>
 				<Analytics />
+				<SpeedInsights />
 			</body>
 		</html>
 	);
