@@ -9,6 +9,7 @@
 		"lint": "eslint"
 	},
 	"dependencies": {
+		"@vercel/analytics": "^2.0.1",
 		"classnames": "^2.5.1",
 		"next": "^15.5.18",
 		"next-intl": "^4.6.1",
