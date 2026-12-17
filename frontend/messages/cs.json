@@ -16,8 +16,8 @@
 
 	"home": {
 		"meta": {
-			"title": "Kreativní studio pro webdesign a vývoj",
-			"desc": "heeeyooo studio je kreativní studio, které tvoří výrazný branding, design a webové zážitky, díky nimž značky vyniknou."
+			"title": "Tvorba webových stránek, e-shopů a automatizace | heeeyooo",
+			"desc": "Tvoříme weby, e-shopy a AI automatizace na míru, které pomáhají firmám růst. UX/UI design, vývoj v Next.js, SEO a 3 měsíce podpory zdarma."
 		}
 	},
 
@@ -80,16 +80,16 @@
 
 	"work": {
 		"meta": {
-			"title": "Portfolio | heeeyooo studio – Webdesign, branding a digitální projekty",
-			"desc": "Prohlédněte si naše portfolio webdesignu, brandingu a digitálních řešení. Podívejte se, jak heeeyooo studio vytváří kreativní projekty, které posilují značky a přinášejí výsledky."
+			"title": "Reference | tvorba webových stránek a aplikací | heeeyooo",
+			"desc": "Prohlédněte si 16 webů a webových aplikací, které jsme navrhli a vyvinuli pro kliniky, stavební firmy, restaurace i B2B platformy."
 		},
 		"title": "Všechny projekty"
 	},
 
 	"aboutUs": {
 		"meta": {
-			"title": "O nás | heeeyooo studio – Kreativní webdesign a brandingová agentura",
-			"desc": "heeeyooo studio je kreativní webová agentura zaměřená na odvážný design, branding a výkonné webové stránky, které pomáhají firmám růst, oslovit zákazníky a vyniknout online."
+			"title": "O nás | heeeyooo – webdesign a tvorba webových stránek",
+			"desc": "Poznejte heeeyooo – studio, které tvoří rychlé, SEO optimalizované weby a webové aplikace. UX/UI design, vývoj v Next.js a AI automatizace."
 		},
 		"title": "Vytváříme weby na míru, které působí skutečně jinak.",
 		"desc1": "Navrhujeme a vyvíjíme rychlé, responzivní a uživatelsky přívětivé digitální zážitky s minimalistickým a moderním přístupem — soustředíme se na to podstatné a odstraňujeme zbytečné.",
@@ -99,8 +99,8 @@
 
 	"contact": {
 		"meta": {
-			"title": "Kontakt | heeeyooo studio – Webdesign a brandingová agentura",
-			"desc": "Kontaktujte heeeyooo studio pro webdesign, branding a digitální řešení. Pojďme probrat váš projekt a vytvořit web, který přináší výsledky."
+			"title": "Kontakt | heeeyooo – tvorba webových stránek a e-shopů",
+			"desc": "Napište nám o svém projektu a získejte nabídku na web, e-shop nebo AI automatizaci. Webdesign, vývoj, SEO, hosting i podpora."
 		},
 		"sayHello": "Napište nám",
 		"followUsOnInst": "Sledujte nás na Instagramu",

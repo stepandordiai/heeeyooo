@@ -7,25 +7,25 @@ const pages = [
 		path: "/",
 		changeFrequency: "monthly",
 		priority: 1,
-		lastModified: "2026-12-04",
+		lastModified: "2026-12-17",
 	},
 	{
 		path: "/about-us",
 		changeFrequency: "monthly",
 		priority: 0.6,
-		lastModified: "2026-12-04",
+		lastModified: "2026-12-17",
 	},
 	{
 		path: "/work",
 		changeFrequency: "monthly",
 		priority: 0.8,
-		lastModified: "2026-12-04",
+		lastModified: "2026-12-17",
 	},
 	{
 		path: "/contact",
 		changeFrequency: "monthly",
 		priority: 0.8,
-		lastModified: "2026-12-04",
+		lastModified: "2026-12-17",
 	},
 ] as const;
 
